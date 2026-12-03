@@ -1,0 +1,214 @@
+{
+  "project_id": "P11",
+  "supported_platforms": [
+    "PC 웹 브라우저"
+  ],
+  "screens": [
+    {
+      "screen_id": "SCR-001",
+      "name": "도서 목록",
+      "related_features": [
+        "FEAT-001",
+        "FEAT-003",
+        "FEAT-004"
+      ],
+      "elements": [
+        {
+          "type": "heading",
+          "label": "도서 목록",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "button",
+          "label": "책 등록",
+          "state": null,
+          "action": "도서 등록 화면(SCR-002)으로 이동한다.",
+          "condition": null
+        },
+        {
+          "type": "text_input",
+          "label": "검색어 (책 제목)",
+          "state": null,
+          "action": "검색어를 입력한다.",
+          "condition": "영문 대소문자를 구분하지 않고 제목에 입력한 글자가 들어 있는 책을 찾는다."
+        },
+        {
+          "type": "button",
+          "label": "검색",
+          "state": null,
+          "action": "입력한 검색어가 제목에 들어 있는 책만 목록에 보여 준다.",
+          "condition": null
+        },
+        {
+          "type": "list",
+          "label": "도서 목록 (행 구성: 책 제목, 저자, 대여 상태)",
+          "state": "default",
+          "action": null,
+          "condition": "등록된 모든 책을 제목, 저자, 대여 상태와 함께 표시한다. 검색어가 있으면 제목에 검색어가 들어 있는 책만 표시한다."
+        },
+        {
+          "type": "badge",
+          "label": "대여 상태 (대여 가능 / 대여 중)",
+          "state": "default",
+          "action": null,
+          "condition": "각 책 행마다 표시한다."
+        },
+        {
+          "type": "text",
+          "label": "빌린 사람 이름",
+          "state": "default",
+          "action": null,
+          "condition": "대여 상태가 '대여 중'인 책 행에만 표시한다."
+        },
+        {
+          "type": "text",
+          "label": "반납 예정일",
+          "state": "default",
+          "action": null,
+          "condition": "대여 상태가 '대여 중'인 책 행에만 표시한다. 반납 예정일은 빌린 날에서 14일 뒤다."
+        },
+        {
+          "type": "text_input",
+          "label": "빌리는 사람 이름 (필수, 20자 이하)",
+          "state": "default",
+          "action": "빌리는 사람 이름을 입력한다.",
+          "condition": "대여 상태가 '대여 가능'인 책 행에만 표시한다. 앞뒤 공백을 뺀 뒤 한 글자 이상이어야 한다."
+        },
+        {
+          "type": "button",
+          "label": "대여",
+          "state": "default",
+          "action": "입력한 이름으로 대여 기록을 저장하고 상태를 '대여 중'으로 바꾼다.",
+          "condition": "대여 상태가 '대여 가능'인 책 행에만 표시한다. 이미 대여 중인 책은 빌릴 수 없다."
+        },
+        {
+          "type": "button",
+          "label": "반납",
+          "state": "default",
+          "action": "반납 처리하여 상태를 '대여 가능'으로 바꾼다.",
+          "condition": "대여 상태가 '대여 중'인 책 행에만 표시한다. 대여 가능한 책은 반납 처리할 수 없다."
+        },
+        {
+          "type": "message",
+          "label": "찾는 책이 없습니다",
+          "state": "검색 결과 없음",
+          "action": null,
+          "condition": "검색 결과가 없을 때 표시한다."
+        },
+        {
+          "type": "error_message",
+          "label": "이름을 입력해 주세요",
+          "state": "이름 미입력 오류",
+          "action": null,
+          "condition": "빌리는 사람 이름을 입력하지 않고 대여 버튼을 눌렀을 때 해당 책 행에 표시한다. 대여 기록은 저장하지 않는다."
+        },
+        {
+          "type": "text_input",
+          "label": "빌리는 사람 이름 (필수, 20자 이하)",
+          "state": "이름 미입력 오류",
+          "action": "이름을 입력하고 다시 대여 버튼을 누른다.",
+          "condition": "이름이 비어 있는 상태로 유지하며 입력할 수 있다."
+        },
+        {
+          "type": "error_message",
+          "label": "이미 대여 중인 책입니다",
+          "state": "이미 대여 중 오류",
+          "action": null,
+          "condition": "이미 대여 중인 책을 빌리려고 했을 때 표시한다. 대여 기록은 저장하지 않으며 목록을 새로 불러와 지금 상태를 보여 준다."
+        },
+        {
+          "type": "error_message",
+          "label": "저장하지 못했습니다. 다시 시도해 주세요",
+          "state": "저장 실패",
+          "action": "대여 또는 반납 버튼을 다시 눌러 다시 시도한다.",
+          "condition": "대여 또는 반납 저장에 실패했을 때 표시한다. 책의 상태는 바꾸지 않는다."
+        }
+      ],
+      "states": [
+        "default",
+        "검색 결과 없음",
+        "이름 미입력 오류",
+        "이미 대여 중 오류",
+        "저장 실패"
+      ],
+      "next_screens": [
+        "SCR-002"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/FngfHz7FKkwbT7XZMfgtzf?node-id=2-2",
+        "node_id": "2:2"
+      }
+    },
+    {
+      "screen_id": "SCR-002",
+      "name": "도서 등록",
+      "related_features": [
+        "FEAT-002"
+      ],
+      "elements": [
+        {
+          "type": "heading",
+          "label": "도서 등록",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "text_input",
+          "label": "제목 (필수, 100자 이하)",
+          "state": "default",
+          "action": "책 제목을 입력한다.",
+          "condition": "앞뒤 공백을 뺀 뒤 한 글자 이상이어야 한다."
+        },
+        {
+          "type": "text_input",
+          "label": "저자 (선택, 50자 이하)",
+          "state": "default",
+          "action": "저자를 입력한다.",
+          "condition": "필수 입력이 아니다."
+        },
+        {
+          "type": "button",
+          "label": "등록",
+          "state": "default",
+          "action": "제목과 저자로 책을 '대여 가능' 상태로 등록하고 도서 목록 화면(SCR-001)으로 이동한다.",
+          "condition": "제목이 비어 있으면 등록되지 않는다."
+        },
+        {
+          "type": "error_message",
+          "label": "제목을 입력해 주세요",
+          "state": "제목 미입력 오류",
+          "action": null,
+          "condition": "제목 없이 등록 버튼을 눌렀을 때 제목 입력란 근처에 표시한다. 책은 등록하지 않는다."
+        },
+        {
+          "type": "text_input",
+          "label": "저자 (선택, 50자 이하)",
+          "state": "제목 미입력 오류",
+          "action": "입력한 저자를 유지한 채 제목을 입력한다.",
+          "condition": "이전에 입력한 저자 값을 그대로 유지한다."
+        },
+        {
+          "type": "text_input",
+          "label": "제목 (필수, 100자 이하)",
+          "state": "제목 미입력 오류",
+          "action": "제목을 입력한다.",
+          "condition": "제목을 다시 입력할 수 있다."
+        }
+      ],
+      "states": [
+        "default",
+        "제목 미입력 오류"
+      ],
+      "next_screens": [
+        "SCR-001"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/FngfHz7FKkwbT7XZMfgtzf?node-id=2-66",
+        "node_id": "2:66"
+      }
+    }
+  ]
+}

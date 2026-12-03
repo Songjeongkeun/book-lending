@@ -1,0 +1,18 @@
+{
+  "screens": [
+    {
+      "id": "SCR-001",
+      "name": "도서 목록",
+      "figma_url": "https://www.figma.com/design/FngfHz7FKkwbT7XZMfgtzf?node-id=2-2"
+    },
+    {
+      "id": "SCR-002",
+      "name": "도서 등록",
+      "figma_url": "https://www.figma.com/design/FngfHz7FKkwbT7XZMfgtzf?node-id=2-66"
+    }
+  ],
+  "check": {
+    "passed": true,
+    "missing": []
+  }
+}
