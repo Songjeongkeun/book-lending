@@ -1,0 +1,265 @@
+{
+  "criteria": [
+    {
+      "id": "AC-001-01",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "목록에 등록된 모든 책이 제목, 저자, 대여 상태와 함께 나타난다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-02",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "검색어를 입력하면 제목에 그 글자가 들어 있는 책만 나타난다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-03",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "검색 결과가 없으면 \"찾는 책이 없습니다\"라고 나타난다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-04",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "검색은 영문 대소문자를 구분하지 않는다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-01",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "제목과 저자를 입력해 등록하면 목록에 '대여 가능' 상태로 나타난다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-02",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "제목이 비어 있으면 등록되지 않는다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-03",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "제목 없이 책을 등록하려 하면 \"제목을 입력해 주세요\"라고 보여 준다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-04",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "제목 없이 책을 등록하려 하면 입력한 저자를 유지하고 제목을 입력하게 한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-05",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "책 제목은 100자 이하 글자여야 한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-06",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "저자는 50자 이하 글자여야 한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-07",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "저자는 필수가 아니다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-08",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "제목은 앞뒤 공백을 뺀 뒤 한 글자 이상이어야 한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-01",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "대여 가능한 책을 빌리면 상태가 '대여 중'으로 바뀌고 빌린 사람 이름과 반납 예정일이 나타난다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-02",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "반납 예정일은 빌린 날에서 14일 뒤다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-03",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "이미 대여 중인 책은 빌릴 수 없다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-04",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "이미 대여 중인 책을 빌리려 하면 대여 기록을 저장하지 않는다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-05",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "이미 대여 중인 책을 빌리려 하면 \"이미 대여 중인 책입니다\"라고 보여 준다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-06",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "이미 대여 중인 책을 빌리려 하면 목록을 새로 불러와 지금 상태를 보여 준다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-07",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "빌리는 사람 이름을 입력하지 않으면 대여 기록을 저장하지 않는다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-08",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "빌리는 사람 이름을 입력하지 않으면 \"이름을 입력해 주세요\"라고 보여 준다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-09",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "빌리는 사람 이름을 입력하지 않으면 이름을 입력하고 다시 대여 버튼을 누르게 한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-10",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "빌린 사람 이름은 20자 이하 글자여야 한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-11",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "빌린 사람 이름은 필수다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-12",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "빌린 사람 이름은 앞뒤 공백을 뺀 뒤 한 글자 이상이어야 한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-13",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "저장에 실패하면 상태를 바꾸지 않고 다시 시도하게 한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-01",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "대여 중인 책을 반납하면 상태가 '대여 가능'으로 바뀐다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-02",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "반납한 책은 다른 사람이 다시 빌릴 수 있다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-03",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "대여 가능한 책은 반납 처리할 수 없다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-04",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "저장에 실패하면 상태를 바꾸지 않고 다시 시도하게 한다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    }
+  ]
+}
