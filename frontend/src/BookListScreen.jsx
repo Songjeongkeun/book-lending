@@ -141,6 +141,7 @@ export default function BookListScreen({ onRegister }) {
                 </div>
               ) : (
                 <div className="book-actions">
+                  {/* 대여 가능 행: 이름을 입력하고 대여 버튼을 누르면 handleBorrow(book) 실행 */}
                   <input
                     type="text"
                     maxLength={20}
